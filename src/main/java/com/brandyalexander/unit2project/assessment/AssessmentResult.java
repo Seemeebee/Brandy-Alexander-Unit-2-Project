@@ -42,3 +42,4 @@ public class AssessmentResult {
     public LocalDate getCompletedOn() {
         return completedOn;
     }
+}
