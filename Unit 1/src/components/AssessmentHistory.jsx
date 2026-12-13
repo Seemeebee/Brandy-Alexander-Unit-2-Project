@@ -25,6 +25,13 @@ export default function AssessmentHistory() {
         {error && <p role="alert">{error}</p>}
         {results === null && !error && <p role="status">Loading results…</p>}
         {results?.length === 0 && <p>No assessment results saved yet.</p>}
+        {results?.length > 0 && (
+            <ul>
+                {results.map((result) => (
+                    <li key={result.id}>{result.completedOn}: score {result.score}</li>
+                ))}
+            </ul>
+        )}
     </section>
   );
 }
