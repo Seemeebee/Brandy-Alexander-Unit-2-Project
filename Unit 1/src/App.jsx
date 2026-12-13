@@ -12,6 +12,7 @@ import MoodJournalApi from "./components/MoodJournalApi.jsx";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import LocalProfile from "./components/LocalProfile";
+import AssessmentHistory from "./components/AssessmentHistory";
 
 function App() {
   return (
@@ -32,6 +33,8 @@ function App() {
           path="/assessment"
           element={<AnxietyAssessment />}
         />
+
+          <Route path="/assessment-history" element={<AssessmentHistory />} />
 
         {/* Results page */}
         <Route path="/results" element={<Results />} />
