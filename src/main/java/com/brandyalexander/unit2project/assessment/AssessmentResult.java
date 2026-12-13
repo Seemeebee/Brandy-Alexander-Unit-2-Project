@@ -13,4 +13,13 @@ import java.time.LocalDate;
 @Table(name = "assessment_results")
 public class AssessmentResult {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
+    private int score;
+
+    @Column(name = "completed_on", nullable = false)
+    private LocalDate completedOn;
 }
