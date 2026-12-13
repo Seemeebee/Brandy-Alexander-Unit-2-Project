@@ -22,4 +22,11 @@ public class AssessmentResult {
 
     @Column(name = "completed_on", nullable = false)
     private LocalDate completedOn;
-}
+
+    protected AssessmentResult() {
+    }
+
+    public AssessmentResult(int score) {
+        this.score = score;
+        this.completedOn = LocalDate.now();
+    }
