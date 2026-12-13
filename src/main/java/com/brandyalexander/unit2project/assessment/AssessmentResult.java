@@ -30,3 +30,15 @@ public class AssessmentResult {
         this.score = score;
         this.completedOn = LocalDate.now();
     }
+
+    public Long getId() {
+        return id;
+    }
+
+    public int getScore() {
+        return score;
+    }
+
+    public LocalDate getCompletedOn() {
+        return completedOn;
+    }
