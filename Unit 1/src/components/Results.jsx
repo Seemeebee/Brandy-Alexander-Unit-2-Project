@@ -1,5 +1,6 @@
 // Gets the score from the assessment and lets us move between pages
 import { useLocation, useNavigate } from "react-router-dom";
+import SaveAssessmentResult from "./SaveAssessmentResult";
 
 function Results() {
   // Gets information sent from the Assessment page
@@ -32,8 +33,9 @@ function Results() {
 
       <p>Your total score is:</p>
 
-      {/* Displays the user's score */}
+      {/* Displays the user's score and save */}
       <h2>{score}</h2>
+        <SaveAssessmentResult score={score} />
 
       <h2>Recommended Resource</h2>
 
