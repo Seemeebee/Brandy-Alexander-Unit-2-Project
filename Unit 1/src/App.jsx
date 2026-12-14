@@ -12,7 +12,9 @@ import MoodJournalApi from "./components/MoodJournalApi.jsx";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import LocalProfile from "./components/LocalProfile";
+import JournalProfile from "./components/JournalProfile";
 import AssessmentHistory from "./components/AssessmentHistory";
+import NotFound from "./pages/NotFound";
 
 function App() {
   return (
@@ -41,11 +43,11 @@ function App() {
 
         {/* Mood Journal page */}
           <Route path="/journal" element={<MoodJournalApi />} />
-          <Route path="/profile" element={<LocalProfile />} />
+          <Route path="/profile" element={<><LocalProfile /><JournalProfile /></>} />
 
         {/* About page */}
         <Route path="/about" element={<About />} />
-
+          <Route path="*" element={<NotFound />} />
       </Routes>
 
       {/* Displays the footer */}

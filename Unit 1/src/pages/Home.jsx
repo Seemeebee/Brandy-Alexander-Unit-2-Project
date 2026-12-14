@@ -15,6 +15,7 @@ function Home() {
 
       {/* Displays the home image */}
       <img
+        className="home-wellness-image"
         src={purple}
         alt="Peaceful image representing calm and wellness"
       />
@@ -25,10 +26,12 @@ function Home() {
         and discover helpful coping strategies.
       </p>
 
-      {/* Goes to the assessment */}
-      <Link to="/assessment">
-        <button>Start Assessment</button>
-      </Link>
+      <nav className="button-row home-actions" aria-label="Homepage shortcuts">
+        <Link to="/assessment">Start Assessment</Link>
+        <Link to="/journal">Open Mood Journal</Link>
+        <Link to="/assessment-history">Assessment History</Link>
+        <Link to="/about">About Path to Peace</Link>
+      </nav>
 
       {/* About section */}
       <section>
@@ -39,10 +42,6 @@ function Home() {
           anxiety and find helpful resources for managing stress.
         </p>
 
-        {/* Goes to the About page */}
-        <Link to="/about">
-          <button>About</button>
-        </Link>
       </section>
 
       {/* Resources section */}

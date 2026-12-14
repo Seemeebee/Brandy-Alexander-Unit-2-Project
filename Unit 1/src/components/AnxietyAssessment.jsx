@@ -1,83 +1,70 @@
-// Imports useState to track changes
 import { useState } from "react";
-
-// Imports useNavigate to move to another page
 import { useNavigate } from "react-router-dom";
-
-// Imports the questions
 import questions from "../data/questions";
-
-// Imports the Question component
 import Question from "./Question";
 
-function AnxietyAssessment() {
-  // Tracks the current question
+export default function AnxietyAssessment() {
   const [currentQuestion, setCurrentQuestion] = useState(0);
-
-  // Tracks the selected answer
-  const [selectedAnswer, setSelectedAnswer] = useState(null);
-
-  // Tracks the total score
-  const [score, setScore] = useState(0);
-
-  // Lets us move to the Results page
+  const [answers, setAnswers] = useState({});
+  const [answerError, setAnswerError] = useState("");
   const navigate = useNavigate();
 
-  // Gets the current question
   const question = questions[currentQuestion];
+  const selectedAnswer = answers[question.id] ?? null;
+  const isLastQuestion = currentQuestion === questions.length - 1;
 
-  // Saves the selected answer
-  const handleAnswer = (questionId, answerScore) => {
-    setSelectedAnswer(answerScore);
-  };
+  function handleAnswer(questionId, answerScore) {
+    setAnswers((previous) => ({ ...previous, [questionId]: answerScore }));
+    setAnswerError("");
+  }
 
-  // Moves to the next question
-  const handleNext = () => {
-    // Adds the selected answer to the total score
-    const newScore = score + selectedAnswer;
+  function handlePrevious() {
+    setAnswerError("");
+    setCurrentQuestion((previous) => previous - 1);
+  }
 
-    setScore(newScore);
-
-    // Checks if there are more questions
-    if (currentQuestion < questions.length - 1) {
-      setCurrentQuestion(currentQuestion + 1);
-
-      // Clears the previous answer
-      setSelectedAnswer(null);
-    } else {
-      // Goes to Results after the last question
-      navigate("/results", {
-        state: { score: newScore },
-      });
+  function handleNext() {
+    if (selectedAnswer === null) {
+      setAnswerError("Choose an answer before continuing.");
+      return;
     }
-  };
+
+    if (!isLastQuestion) {
+      setCurrentQuestion((previous) => previous + 1);
+      return;
+    }
+
+    const score = questions.reduce((total, item) => total + answers[item.id], 0);
+    navigate("/results", { state: { score } });
+  }
 
   return (
-    <div>
+    <main>
       <h1>Anxiety Assessment</h1>
-
-      {/* Shows what question the user is on */}
-      <p>
-        Question {currentQuestion + 1} of {questions.length}
-      </p>
-
-      {/* Displays the current question */}
+      <p>Question {currentQuestion + 1} of {questions.length}</p>
       <Question
         question={question}
         selectedAnswer={selectedAnswer}
         onAnswer={handleAnswer}
       />
-
-      {/* Shows button after an answer is selected */}
-      {selectedAnswer !== null && (
-        <button onClick={handleNext}>
-          {currentQuestion === questions.length - 1
-            ? "See Results"
-            : "Next Question"}
-        </button>
+      {answerError && (
+        <p id="assessment-answer-error" className="flow-error" role="alert">{answerError}</p>
       )}
-    </div>
+      <div className="flow-actions">
+        {currentQuestion > 0 && (
+          <button type="button" className="flow-secondary" onClick={handlePrevious}>
+            Previous question
+          </button>
+        )}
+        <button
+          type="button"
+          className="flow-primary"
+          onClick={handleNext}
+          aria-describedby={answerError ? "assessment-answer-error" : undefined}
+        >
+          {isLastQuestion ? "See Results" : "Next Question"}
+        </button>
+      </div>
+    </main>
   );
 }
-
-export default AnxietyAssessment;

@@ -205,3 +205,47 @@ footer {
     width: 100%;
   }
 }
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.field-error {
+  margin: 4px 0 12px;
+  color: #9c2424;
+}
+
+.home-wellness-image {
+  display: block;
+  width: 420px;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 24px;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.home-actions {
+  margin-block: 20px;
+}
+
+.home-actions a {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+}
+
+
+.results-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}

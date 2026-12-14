@@ -10,7 +10,9 @@ function Question({ question, selectedAnswer, onAnswer }) {
       {/* Creates a button for each answer */}
       {question.options.map((option) => (
         <button
-          className="answer-option"
+          type="button"
+          className={selectedAnswer === option.score ? "answer-option selected" : "answer-option"}
+          aria-pressed={selectedAnswer === option.score}
 
           // Gives each answer a unique key
           key={option.text}

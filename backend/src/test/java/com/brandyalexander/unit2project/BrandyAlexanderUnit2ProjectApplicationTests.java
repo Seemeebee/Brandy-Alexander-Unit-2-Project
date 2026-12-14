@@ -8,4 +8,10 @@ import org.springframework.boot.test.context.SpringBootTest;
 		"spring.datasource.username=sa",
 		"spring.datasource.password=",
 		"spring.jpa.hibernate.ddl-auto=create-drop"
+})
+class BrandyAlexanderUnit2ProjectApplicationTests {
+
+    @Test
+    void contextLoads() {
+    }
 }

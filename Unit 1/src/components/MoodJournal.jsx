@@ -13,16 +13,18 @@ function MoodJournal() {
 
   // Stores all of the journal entries
   const [entries, setEntries] = useState([]);
+  const [error, setError] = useState("");
 
   // Saves a new journal entry
   function saveEntry() {
     // Checks if the journal is empty
-    if (journal === "") {
-      alert("Please write something before saving.");
+    if (!journal.trim()) {
+      setError("Please write something before saving.");
       return;
     }
 
     // Adds the new entry to the list
+    setError("");
     setEntries([...entries, journal]);
 
     // Clears the text box
@@ -52,7 +54,7 @@ function MoodJournal() {
         placeholder="Write your thoughts here..."
       />
 
-      <br />
+      {error && <p className="field-error" role="alert">{error}</p>}
 
       {/* Saves the journal entry when clicked */}
       <button onClick={saveEntry}>

@@ -43,19 +43,21 @@ function Results() {
       <p>{resource}</p>
 
       {/* Takes the user back to the Home page */}
-      <button onClick={() => navigate("/home")}>
-        Back to Home
-      </button>
-
-      {/* Starts the assessment again */}
-      <button onClick={() => navigate("/assessment")}>
-        Restart Assessment
-      </button>
-
-      {/* Takes the user to the Mood Journal */}
-      <button onClick={() => navigate("/journal")}>
-        Mood Journal
-      </button>
+      <div className="results-actions">
+        <button onClick={() => navigate("/home")}>
+          Back to Home
+        </button>
+  
+        {/* Starts the assessment again */}
+        <button onClick={() => navigate("/assessment")}>
+          Restart Assessment
+        </button>
+  
+        {/* Takes the user to the Mood Journal */}
+        <button onClick={() => navigate("/journal")}>
+          Mood Journal
+        </button>
+      </div>
     </main>
   );
 }
