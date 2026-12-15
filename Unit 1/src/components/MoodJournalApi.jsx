@@ -182,7 +182,7 @@ export default function MoodJournalApi() {
             {entries?.length === 0 && <p>No entries yet.</p>}
             {entries?.map((entry) => (
                 <article key={entry.id}>
-                    <h2>{entry.mood} · {entry.entryDate}</h2>
+                    <h2>{entry.mood} · {entry.entryDate?.replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$2-$3-$1")}</h2>
                     <p>{entry.notes}</p>
                     <div className="button-row">
                         <Button disabled={busy} onClick={() => startEdit(entry)}>Edit</Button>
